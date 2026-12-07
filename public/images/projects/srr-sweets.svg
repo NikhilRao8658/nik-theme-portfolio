@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" font-family="Poppins, Segoe UI, Arial, sans-serif">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ff9a5a"/>
+      <stop offset="1" stop-color="#e0457b"/>
+    </linearGradient>
+    <linearGradient id="hero" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#fff1e0"/>
+      <stop offset="1" stop-color="#ffe0ea"/>
+    </linearGradient>
+    <radialGradient id="laddu" cx="0.4" cy="0.35" r="0.7">
+      <stop offset="0" stop-color="#ffd27a"/>
+      <stop offset="1" stop-color="#f0941f"/>
+    </radialGradient>
+    <radialGradient id="jamun" cx="0.4" cy="0.35" r="0.7">
+      <stop offset="0" stop-color="#b5552c"/>
+      <stop offset="1" stop-color="#5c1f0c"/>
+    </radialGradient>
+    <filter id="sh" x="-10%" y="-10%" width="120%" height="130%">
+      <feDropShadow dx="0" dy="10" stdDeviation="12" flood-color="#5a1430" flood-opacity="0.35"/>
+    </filter>
+  </defs>
+
+  <rect width="800" height="450" fill="url(#bg)"/>
+  <circle cx="720" cy="60" r="120" fill="#fff" opacity="0.08"/>
+  <circle cx="60" cy="420" r="140" fill="#fff" opacity="0.08"/>
+
+  <!-- browser window -->
+  <g filter="url(#sh)">
+    <rect x="70" y="40" width="660" height="390" rx="14" fill="#ffffff"/>
+  </g>
+  <rect x="70" y="40" width="660" height="34" rx="14" fill="#f3eef0"/>
+  <rect x="70" y="60" width="660" height="14" fill="#f3eef0"/>
+  <circle cx="92" cy="57" r="6" fill="#ff5f57"/>
+  <circle cx="112" cy="57" r="6" fill="#febc2e"/>
+  <circle cx="132" cy="57" r="6" fill="#28c840"/>
+  <rect x="250" y="48" width="300" height="18" rx="9" fill="#ffffff"/>
+  <text x="400" y="61" font-size="10" fill="#9a8a90" text-anchor="middle">srrsweets.com</text>
+
+  <!-- store nav -->
+  <text x="94" y="104" font-size="18" font-weight="800" fill="#e0457b">SRR</text>
+  <text x="134" y="104" font-size="18" font-weight="600" fill="#4a2a35">Sweets</text>
+  <text x="380" y="102" font-size="11" fill="#6b5960">Home</text>
+  <text x="425" y="102" font-size="11" fill="#6b5960">Sweets</text>
+  <text x="477" y="102" font-size="11" fill="#6b5960">Namkeen</text>
+  <text x="537" y="102" font-size="11" fill="#6b5960">Orders</text>
+  <!-- cart -->
+  <rect x="640" y="86" width="66" height="24" rx="12" fill="#e0457b"/>
+  <path d="M654 93h3l3 9h9l2-6h-12" fill="none" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/>
+  <circle cx="661" cy="105" r="1.6" fill="#fff"/>
+  <circle cx="668" cy="105" r="1.6" fill="#fff"/>
+  <text x="682" y="102" font-size="11" font-weight="700" fill="#fff">3</text>
+
+  <!-- hero banner -->
+  <rect x="94" y="122" width="612" height="110" rx="12" fill="url(#hero)"/>
+  <text x="118" y="160" font-size="24" font-weight="800" fill="#4a2a35">Fresh Sweets,</text>
+  <text x="118" y="190" font-size="24" font-weight="800" fill="#e0457b">Delivered Home</text>
+  <rect x="118" y="202" width="96" height="20" rx="10" fill="#4a2a35"/>
+  <text x="166" y="216" font-size="10" font-weight="600" fill="#fff" text-anchor="middle">Order Now</text>
+  <!-- sweets box in banner -->
+  <rect x="520" y="150" width="150" height="66" rx="8" fill="#e0457b"/>
+  <rect x="520" y="150" width="150" height="16" rx="8" fill="#c7366a"/>
+  <circle cx="555" cy="152" r="18" fill="url(#laddu)"/>
+  <circle cx="595" cy="146" r="18" fill="url(#laddu)"/>
+  <circle cx="635" cy="152" r="18" fill="url(#jamun)"/>
+  <text x="595" y="200" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">Festive Box</text>
+
+  <!-- product grid -->
+  <g>
+    <rect x="94" y="248" width="141" height="164" rx="10" fill="#fff7f2" stroke="#f3dfe5"/>
+    <circle cx="164" cy="300" r="34" fill="url(#laddu)"/>
+    <text x="108" y="364" font-size="12" font-weight="700" fill="#4a2a35">Motichoor Laddu</text>
+    <text x="108" y="382" font-size="11" fill="#e0457b" font-weight="700">₹ 480 / kg</text>
+    <rect x="108" y="390" width="113" height="14" rx="7" fill="#e0457b"/>
+    <text x="164" y="400" font-size="8" fill="#fff" text-anchor="middle" font-weight="600">ADD TO CART</text>
+  </g>
+  <g>
+    <rect x="251" y="248" width="141" height="164" rx="10" fill="#fff7f2" stroke="#f3dfe5"/>
+    <circle cx="303" cy="296" r="20" fill="url(#jamun)"/>
+    <circle cx="341" cy="296" r="20" fill="url(#jamun)"/>
+    <circle cx="322" cy="316" r="20" fill="url(#jamun)"/>
+    <text x="265" y="364" font-size="12" font-weight="700" fill="#4a2a35">Gulab Jamun</text>
+    <text x="265" y="382" font-size="11" fill="#e0457b" font-weight="700">₹ 360 / kg</text>
+    <rect x="265" y="390" width="113" height="14" rx="7" fill="#e0457b"/>
+    <text x="321" y="400" font-size="8" fill="#fff" text-anchor="middle" font-weight="600">ADD TO CART</text>
+  </g>
+  <g>
+    <rect x="408" y="248" width="141" height="164" rx="10" fill="#fff7f2" stroke="#f3dfe5"/>
+    <polygon points="478,268 512,300 478,332 444,300" fill="#e9eef0" stroke="#c9d3d6"/>
+    <polygon points="478,280 500,300 478,320 456,300" fill="#f5f8f9"/>
+    <text x="422" y="364" font-size="12" font-weight="700" fill="#4a2a35">Kaju Katli</text>
+    <text x="422" y="382" font-size="11" fill="#e0457b" font-weight="700">₹ 960 / kg</text>
+    <rect x="422" y="390" width="113" height="14" rx="7" fill="#e0457b"/>
+    <text x="478" y="400" font-size="8" fill="#fff" text-anchor="middle" font-weight="600">ADD TO CART</text>
+  </g>
+  <!-- order tracking card -->
+  <g>
+    <rect x="565" y="248" width="141" height="164" rx="10" fill="#4a2a35"/>
+    <text x="579" y="272" font-size="11" font-weight="700" fill="#fff">Track Order</text>
+    <text x="579" y="288" font-size="9" fill="#d9b9c4">#SRR-10482</text>
+    <line x1="590" y1="304" x2="590" y2="388" stroke="#7a5562" stroke-width="2"/>
+    <line x1="590" y1="304" x2="590" y2="358" stroke="#ff9a5a" stroke-width="2"/>
+    <circle cx="590" cy="306" r="5" fill="#ff9a5a"/>
+    <circle cx="590" cy="332" r="5" fill="#ff9a5a"/>
+    <circle cx="590" cy="358" r="5" fill="#ff9a5a"/>
+    <circle cx="590" cy="384" r="5" fill="#7a5562"/>
+    <text x="603" y="309" font-size="9" fill="#fff">Ordered</text>
+    <text x="603" y="335" font-size="9" fill="#fff">Packed</text>
+    <text x="603" y="361" font-size="9" fill="#fff">Out for delivery</text>
+    <text x="603" y="387" font-size="9" fill="#bfa2ad">Delivered</text>
+  </g>
+</svg>
