@@ -1,9 +1,10 @@
 import Lenis from 'lenis';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { SplitText } from 'gsap/SplitText';
 import { prefersReducedMotion } from './theme';
 
-gsap.registerPlugin(ScrollTrigger);
+gsap.registerPlugin(ScrollTrigger, SplitText);
 
 let lenis: Lenis | null = null;
 
@@ -37,6 +38,9 @@ export function lockScroll(lock: boolean) {
   if (lock) lenis?.stop();
   else lenis?.start();
   document.documentElement.style.overflow = lock ? 'hidden' : '';
+  // lets per-frame effects (the WebGL world) pause while a full-screen panel covers them
+  if (lock) document.documentElement.dataset.locked = '';
+  else delete document.documentElement.dataset.locked;
 }
 
-export { gsap, ScrollTrigger };
+export { gsap, ScrollTrigger, SplitText };

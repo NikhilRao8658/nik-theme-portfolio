@@ -3,6 +3,7 @@ import { AnimatePresence, motion } from 'framer-motion';
 import { navItems, profile } from '../data/portfolio';
 import { scrollToId, lockScroll } from '../lib/scroll';
 import { useActiveSection } from '../lib/useActiveSection';
+import WhatsAppIcon from './ui/WhatsAppIcon';
 
 export default function Nav({ ready }: { ready: boolean }) {
   const active = useActiveSection();
@@ -43,7 +44,7 @@ export default function Nav({ ready }: { ready: boolean }) {
           }`}
         >
           <a href="#home" onClick={go('home')} className="pointer-events-auto group flex items-center gap-3" aria-label={`${profile.name} — back to top`}>
-            <span className="grid h-9 w-9 place-items-center rounded-full border border-line bg-bg font-serif text-xl italic transition-colors group-hover:bg-fg group-hover:text-bg">{profile.initial}</span>
+            <span className="grid h-9 w-9 place-items-center rounded-full bg-accent font-display text-lg font-extrabold text-on-accent transition-transform duration-500 group-hover:rotate-[-12deg]">{profile.initial}</span>
             <span className={`hidden text-sm font-medium tracking-tight transition-all duration-500 sm:block ${compact ? 'w-0 overflow-hidden opacity-0' : 'w-auto opacity-100'}`}>
               {profile.name}
             </span>
@@ -51,7 +52,7 @@ export default function Nav({ ready }: { ready: boolean }) {
 
           <nav aria-label="Primary" className="pointer-events-auto hidden md:block">
             <ul
-              className={`flex items-center rounded-full border border-line bg-bg/85 backdrop-blur-md transition-all duration-500 ${
+              className={`flex items-center rounded-full border border-line bg-bg/60 backdrop-blur-xl transition-all duration-500 ${
                 compact ? 'gap-0 p-1 shadow-[var(--shadow)]' : 'gap-1 p-1.5'
               }`}
             >
@@ -62,7 +63,7 @@ export default function Nav({ ready }: { ready: boolean }) {
                     onClick={go(n.id)}
                     aria-current={active === n.id ? 'true' : undefined}
                     className={`group/link relative z-10 block rounded-full px-4 py-2 text-[13px] transition-colors duration-300 ${
-                      active === n.id ? 'text-bg' : 'text-muted hover:text-fg'
+                      active === n.id ? 'text-on-accent' : 'text-muted hover:text-fg'
                     }`}
                   >
                     <span className="relative block overflow-hidden">
@@ -73,7 +74,7 @@ export default function Nav({ ready }: { ready: boolean }) {
                     </span>
                   </a>
                   {active === n.id && (
-                    <motion.span layoutId="nav-pill" className="absolute inset-0 rounded-full bg-fg" transition={{ type: 'spring', stiffness: 380, damping: 32 }} />
+                    <motion.span layoutId="nav-pill" className="absolute inset-0 rounded-full bg-accent" transition={{ type: 'spring', stiffness: 380, damping: 32 }} />
                   )}
                 </li>
               ))}
@@ -100,33 +101,36 @@ export default function Nav({ ready }: { ready: boolean }) {
         {open && (
           <motion.div
             id="mobile-menu"
-            className="fixed inset-0 z-[64] flex flex-col justify-end bg-bg px-6 pb-12 md:hidden"
+            className="fixed inset-0 z-[64] flex flex-col bg-bg px-6 pt-24 pb-28 md:hidden"
             initial={{ clipPath: 'inset(0 0 100% 0)' }}
             animate={{ clipPath: 'inset(0 0 0% 0)' }}
             exit={{ clipPath: 'inset(0 0 100% 0)' }}
             transition={{ duration: 0.7, ease: [0.76, 0, 0.24, 1] }}
           >
-            <nav aria-label="Mobile">
+            <nav aria-label="Mobile" className="my-auto">
               <ul className="space-y-1">
                 {navItems.map((n, i) => (
                   <li key={n.id} className="overflow-hidden">
                     <motion.a
                       href={`#${n.id}`}
                       onClick={go(n.id)}
-                      className="flex items-baseline gap-4 py-1 text-[13vw] leading-[1.05] font-medium tracking-[-0.04em]"
+                      className="flex items-baseline gap-4 py-1 font-display text-[clamp(1.75rem,8.5vw,3.5rem)] leading-[1.1] font-bold tracking-[-0.03em] uppercase"
                       initial={{ y: '100%' }}
                       animate={{ y: 0 }}
                       transition={{ duration: 0.8, delay: 0.15 + i * 0.05, ease: [0.16, 1, 0.3, 1] }}
                     >
                       <span className="font-mono text-xs tracking-normal text-muted">0{i + 1}</span>
-                      <span className={active === n.id ? 'font-serif font-normal italic' : ''}>{n.label}</span>
+                      <span className={active === n.id ? 'text-accent' : ''}>{n.label}</span>
                     </motion.a>
                   </li>
                 ))}
               </ul>
             </nav>
-            <div className="mt-10 flex justify-between border-t border-line pt-6 text-sm text-muted">
+            <div className="flex flex-wrap items-center justify-between gap-3 border-t border-line pt-6 text-sm text-muted">
               <a href={`mailto:${profile.email}`}>{profile.email}</a>
+              <a href={profile.whatsapp} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 rounded-full bg-[#25D366] px-4 py-2 font-medium text-white">
+                <WhatsAppIcon size={15} /> WhatsApp
+              </a>
             </div>
           </motion.div>
         )}

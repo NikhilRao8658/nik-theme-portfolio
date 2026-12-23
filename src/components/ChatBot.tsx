@@ -3,6 +3,7 @@ import { AnimatePresence, motion } from 'framer-motion';
 import { FileText, Handshake, Linkedin, Mail, MessageCircle, RotateCcw, Send, X } from 'lucide-react';
 import { profile } from '../data/portfolio';
 import { scrollToId } from '../lib/scroll';
+import WhatsAppIcon from './ui/WhatsAppIcon';
 
 /**
  * Portfolio assistant. Streams answers from /api/chat (api/chat.ts), which proxies Google Gemini
@@ -216,7 +217,7 @@ export default function ChatBot() {
           >
             <div className="flex items-center justify-between gap-3 border-b border-line px-5 py-4">
               <div className="flex items-center gap-3">
-                <span className="relative grid h-9 w-9 place-items-center rounded-full bg-fg font-serif text-lg text-bg italic">
+                <span className="relative grid h-9 w-9 place-items-center rounded-full bg-accent font-display text-lg font-extrabold text-on-accent">
                   {profile.initial}
                   <span className="absolute -right-0.5 -bottom-0.5 h-3 w-3 rounded-full border-2 border-bg bg-emerald-500" />
                 </span>
@@ -244,6 +245,9 @@ export default function ChatBot() {
                   <Chip solid onClick={collaborate}>
                     <Handshake size={13} /> Let's collaborate
                   </Chip>
+                  <a href={profile.whatsapp} target="_blank" rel="noopener noreferrer" className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-[#25D366] px-3 py-1.5 text-[12.5px] font-medium whitespace-nowrap text-white transition-colors hover:bg-[#1da851]">
+                    <WhatsAppIcon size={13} /> Chat on WhatsApp
+                  </a>
                   {SUGGESTIONS.map((s) => (
                     <Chip key={s} onClick={() => send(s)}>
                       {s}
@@ -259,6 +263,9 @@ export default function ChatBot() {
                     </div>
                     {m.actions && (
                       <div className="flex flex-wrap gap-2">
+                        <a href={profile.whatsapp} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 rounded-full bg-[#25D366] px-3 py-1.5 text-[12.5px] font-medium text-white hover:bg-[#1da851]">
+                          <WhatsAppIcon size={13} /> WhatsApp
+                        </a>
                         <a href={`mailto:${profile.email}?subject=${encodeURIComponent("Let's collaborate")}`} className="inline-flex items-center gap-1.5 rounded-full border border-line px-3 py-1.5 text-[12.5px] hover:border-fg">
                           <Mail size={13} /> Email him
                         </a>
@@ -366,7 +373,7 @@ export default function ChatBot() {
         aria-expanded={open}
         whileHover={{ scale: 1.06 }}
         whileTap={{ scale: 0.95 }}
-        className="fixed right-4 bottom-5 z-[70] grid h-14 w-14 place-items-center rounded-full bg-fg text-bg shadow-[var(--shadow)] md:right-8 md:bottom-7"
+        className="fixed right-4 bottom-5 z-[70] grid h-14 w-14 place-items-center rounded-full bg-accent text-on-accent shadow-[var(--shadow)] md:right-8 md:bottom-7"
       >
         <AnimatePresence mode="wait" initial={false}>
           <motion.span

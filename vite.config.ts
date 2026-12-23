@@ -45,4 +45,6 @@ function localApi(): Plugin {
 
 export default defineConfig({
   plugins: [react(), tailwindcss(), localApi()],
+  // three.js is one lazily loaded chunk (~130 kB gzip); that's expected.
+  build: { chunkSizeWarningLimit: 600 },
 });

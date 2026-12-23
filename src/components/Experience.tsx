@@ -16,9 +16,9 @@ export default function Experience() {
     <section id="experience" className="relative px-4 py-24 md:px-8 md:py-32" aria-labelledby="experience-title">
       <div className="mb-12 md:mb-16">
         <SectionLabel index="04">Experience</SectionLabel>
-        <h2 id="experience-title" className="mt-6 text-[clamp(2rem,4vw,3.6rem)] leading-[0.98] font-medium tracking-[-0.045em]">
+        <h2 id="experience-title" className="mt-6 text-[clamp(2rem,4vw,3.8rem)] leading-[0.95] font-bold tracking-[-0.035em]">
           <SplitText text="The path," className="block" />
-          <SplitText text="so far." delay={0.12} className="block font-serif font-normal tracking-[-0.03em] italic" />
+          <SplitText text="so far." delay={0.12} className="block text-accent" />
         </h2>
       </div>
 
@@ -28,12 +28,12 @@ export default function Experience() {
           <h3 className="mb-6 font-mono text-[11px] tracking-[0.2em] text-muted uppercase">Work &amp; education</h3>
           <ol ref={lineRef} className="relative">
             <span aria-hidden="true" className="absolute top-1 bottom-1 left-[5px] w-px bg-line" />
-            <motion.span aria-hidden="true" style={{ scaleY: reduce ? 1 : scaleY }} className="absolute top-1 bottom-1 left-[5px] w-px origin-top bg-fg" />
+            <motion.span aria-hidden="true" style={{ scaleY: reduce ? 1 : scaleY }} className="absolute top-1 bottom-1 left-[5px] w-px origin-top bg-accent shadow-[0_0_12px_var(--accent)]" />
             {timeline.map((t, i) => (
               <Reveal as="li" key={t.title} delay={i * 0.06} className={`relative pl-8 ${i > 0 ? 'mt-10' : ''}`}>
                 <span
                   aria-hidden="true"
-                  className={`absolute top-1.5 left-0 h-[11px] w-[11px] rounded-full border border-fg ${t.kind === 'Work' ? 'bg-fg' : 'bg-bg'}`}
+                  className={`absolute top-1.5 left-0 h-[11px] w-[11px] rounded-full border border-accent ${t.kind === 'Work' ? 'bg-accent' : 'bg-bg'}`}
                 />
                 <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
                   <h4 className="text-[clamp(1.2rem,1.7vw,1.5rem)] leading-tight font-medium tracking-[-0.03em]">{t.title}</h4>
@@ -104,8 +104,8 @@ export default function Experience() {
                 <Reveal as="li" key={c.name} delay={i * 0.04} y={12}>
                   <Tag
                     {...(c.link ? { href: c.link, target: '_blank', rel: 'noreferrer' } : {})}
-                    className={`group flex items-start gap-4 rounded-[3px] border border-line p-5 transition-colors duration-300 ${
-                      c.link ? 'hover:bg-fg hover:text-bg' : ''
+                    className={`group flex items-start gap-4 rounded-[20px] border border-line bg-bg/50 p-5 backdrop-blur-md transition-colors duration-300 ${
+                      c.link ? 'hover:bg-accent hover:text-on-accent' : ''
                     }`}
                   >
                     <Award size={20} strokeWidth={1.5} className="mt-0.5 shrink-0 text-muted transition-colors group-hover:text-current" />

@@ -11,6 +11,9 @@ export const profile = {
   heroWord: 'NIKHIL',
   initial: 'N',
   email: 'nrao8658@gmail.com',
+  /** Shown on the site and used for the WhatsApp links (country code, no + or spaces). */
+  phone: '+91 86589 19203',
+  whatsapp: 'https://wa.me/918658919203?text=' + encodeURIComponent("Hi Nikhil, I saw your portfolio and I'd like to talk about a project."),
   location: 'Hyderabad, Telangana, India',
   timezone: 'Asia/Kolkata',
   links: {
@@ -29,7 +32,7 @@ export const profile = {
   availability: 'Open to opportunities',
   tagline: 'React · Node.js · AWS',
   description:
-    'Junior Full Stack Developer with 1+ year of combined professional experience across internship and full-time roles, building ERP and CRM solutions using React, Node.js, Tailwind CSS and AWS services (Lambda, DynamoDB, API Gateway). Knowledgeable in Java, Spring Boot, Express.js, MongoDB and Redis, with a passion for building scalable, production-grade systems and solving real-world business problems.',
+    'Junior Full Stack Developer with 1.5+ years of combined professional experience across internship and full-time roles, building ERP and CRM solutions using React, Node.js, Tailwind CSS and AWS services (Lambda, DynamoDB, API Gateway). Knowledgeable in Java, Spring Boot, Express.js, MongoDB and Redis, with a passion for building scalable, production-grade systems and solving real-world business problems.',
 };
 
 export type SkillCategory = { id: string; index: string; title: string; blurb: string; skills: string[] };
@@ -70,13 +73,6 @@ export const skillCategories: SkillCategory[] = [
     blurb: 'The everyday kit for building, testing and shipping.',
     skills: ['Git', 'GitHub', 'VS Code', 'Eclipse', 'Postman', 'Swagger'],
   },
-];
-
-/** The three rings around the portrait in the Skills section. */
-export const orbitGroups: string[][] = [
-  ['frontend'],
-  ['backend', 'databases'],
-  ['cloud', 'tools'],
 ];
 
 export type ProjectCategory = 'professional' | 'freelance' | 'personal';
@@ -267,7 +263,7 @@ export const projectFilters: { id: 'all' | ProjectCategory; label: string }[] = 
 ];
 
 export const stats = [
-  { value: 1, decimals: 0, suffix: '+ yr', label: 'Professional experience' },
+  { value: 1.5, decimals: 1, suffix: '+ yrs', label: 'Professional experience' },
   { value: projects.length, decimals: 0, suffix: '', label: 'Projects delivered' },
   { value: projects.filter((p) => p.live).length, decimals: 0, suffix: '', label: 'Live freelance websites' },
   { value: projects.filter((p) => p.category === 'professional').length, decimals: 0, suffix: '', label: 'Client products at Emobomo' },

@@ -1,20 +1,14 @@
 import { useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
-import { orbitGroups, projectsUsing, skillCategories } from '../data/portfolio';
+import { projectsUsing, skillCategories } from '../data/portfolio';
 
 const ALL_SKILLS = [...new Set(skillCategories.flatMap((c) => c.skills))];
-
-// Three orbits (see orbitGroups in data/portfolio.ts); every skill appears once.
-const byId = (id: string) => skillCategories.find((c) => c.id === id)?.skills ?? [];
-const ORBITS = (() => {
-  const seen = new Set<string>();
-  return orbitGroups.map((ids) => ids.flatMap(byId).filter((s) => !seen.has(s) && (seen.add(s), true)));
-})();
+const HALF = Math.ceil(ALL_SKILLS.length / 2);
 import SectionLabel from './ui/SectionLabel';
 import SplitText from './ui/SplitText';
 import Magnetic from './ui/Magnetic';
 import Reveal from './ui/Reveal';
-import TechOrbit from './fx/TechOrbit';
+import Marquee from './fx/Marquee';
 
 const EASE = [0.16, 1, 0.3, 1] as const;
 
@@ -34,7 +28,7 @@ function SkillChip({ name, i }: { name: string; i: number }) {
         transition={{ duration: 4 + (i % 3), repeat: Infinity, ease: 'easeInOut', delay: i * 0.3 }}
       >
         <Magnetic strength={0.4}>
-          <div className="group relative rounded-full border border-line bg-bg px-5 py-3 text-[clamp(1rem,1.5vw,1.25rem)] tracking-[-0.02em] transition-colors duration-300 hover:border-fg hover:bg-fg hover:text-bg">
+          <div className="group relative rounded-full border border-line bg-bg/60 px-5 py-3 backdrop-blur-md text-[clamp(1rem,1.5vw,1.25rem)] tracking-[-0.02em] transition-colors duration-300 hover:border-accent hover:bg-accent hover:text-on-accent">
             {name}
             {used.length > 0 && (
               <span className="pointer-events-none absolute top-full left-1/2 z-10 mt-2 w-max max-w-[220px] -translate-x-1/2 translate-y-1 rounded-md border border-line bg-surface px-3 py-2 font-mono text-[10px] leading-relaxed tracking-[0.06em] text-muted opacity-0 transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100">
@@ -62,7 +56,7 @@ export default function Expertise() {
           <SplitText
             as="h2"
             text="The toolkit behind the work."
-            className="block text-[clamp(2.4rem,6vw,5.6rem)] leading-[0.95] font-medium tracking-[-0.05em]"
+            className="block text-[clamp(2.4rem,6vw,5.6rem)] leading-[0.95] font-bold tracking-[-0.035em]"
           />
           <Reveal delay={0.2}>
             <p className="mt-6 max-w-[46ch] text-muted">
@@ -72,10 +66,10 @@ export default function Expertise() {
         </div>
       </div>
 
-      <Reveal className="-mx-4 mb-20 md:-mx-8 md:mb-28">
-        <TechOrbit rings={ORBITS} />
-        <p className="mt-2 text-center font-mono text-[10px] tracking-[0.22em] text-faint uppercase">Scroll or drag to spin · {ALL_SKILLS.length} skills in orbit</p>
-      </Reveal>
+      <div className="-mx-4 mb-20 space-y-3 md:-mx-8 md:mb-28" aria-label={`${ALL_SKILLS.length} skills`}>
+        <Marquee items={ALL_SKILLS.slice(0, HALF)} className="font-display text-[clamp(1.8rem,4vw,3.6rem)] font-bold tracking-[-0.03em]" />
+        <Marquee reverse items={ALL_SKILLS.slice(HALF)} className="text-outline-accent font-display text-[clamp(1.8rem,4vw,3.6rem)] font-bold tracking-[-0.03em]" />
+      </div>
 
       <div className="grid gap-12 md:grid-cols-12 md:gap-6">
         <div role="tablist" aria-label="Skill categories" aria-orientation="vertical" className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-2 md:col-span-5 md:mx-0 md:block md:overflow-visible md:px-0 md:pb-0">
@@ -101,9 +95,9 @@ export default function Expertise() {
                     on ? 'text-fg md:translate-x-3' : 'text-muted group-hover:text-fg'
                   }`}
                 >
-                  {on ? <span className="md:font-serif md:italic">{c.title}</span> : c.title}
+                  {on ? <span className="md:text-accent">{c.title}</span> : c.title}
                 </span>
-                {on && <motion.span layoutId="skill-bar" className="absolute top-[-1px] left-0 hidden h-px w-full bg-fg md:block" transition={{ duration: 0.6, ease: EASE }} />}
+                {on && <motion.span layoutId="skill-bar" className="absolute top-[-1px] left-0 hidden h-px w-full bg-accent md:block" transition={{ duration: 0.6, ease: EASE }} />}
               </button>
             );
           })}
@@ -111,8 +105,8 @@ export default function Expertise() {
 
         <div className="md:col-span-6 md:col-start-7">
           <div className="md:sticky md:top-32">
-            <div id="skills-panel" role="tabpanel" aria-labelledby={`tab-${cat.id}`} className="relative min-h-[340px] rounded-[2px] border border-line p-6 md:p-10">
-              <span aria-hidden="true" className="text-outline pointer-events-none absolute -top-6 right-4 font-serif text-[9rem] leading-none italic select-none md:text-[12rem]">
+            <div id="skills-panel" role="tabpanel" aria-labelledby={`tab-${cat.id}`} className="relative min-h-[340px] rounded-[24px] border border-line bg-bg/50 p-6 backdrop-blur-md md:p-10">
+              <span aria-hidden="true" className="text-outline pointer-events-none absolute -top-6 right-4 font-display text-[9rem] leading-none font-extrabold select-none md:text-[12rem]">
                 {cat.index}
               </span>
               <AnimatePresence mode="wait">

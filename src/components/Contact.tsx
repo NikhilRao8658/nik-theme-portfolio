@@ -7,6 +7,7 @@ import SectionLabel from './ui/SectionLabel';
 import SplitText from './ui/SplitText';
 import Magnetic from './ui/Magnetic';
 import Reveal from './ui/Reveal';
+import WhatsAppIcon from './ui/WhatsAppIcon';
 
 function CopyEmail() {
   const [copied, setCopied] = useState(false);
@@ -24,7 +25,7 @@ function CopyEmail() {
           window.location.href = `mailto:${profile.email}`;
         }
       }}
-      className="inline-flex items-center gap-2 rounded-full border border-line px-4 py-2 text-sm text-muted transition-colors hover:border-fg hover:text-fg"
+      className="inline-flex items-center gap-2 rounded-full border border-line px-4 py-2 text-sm text-muted transition-colors hover:border-accent hover:text-fg"
       aria-live="polite"
     >
       {copied ? <Check size={14} /> : <Copy size={14} />}
@@ -41,7 +42,7 @@ function BackToTop() {
         type="button"
         onClick={() => scrollToId('home')}
         aria-label="Back to top"
-        className="group relative grid h-16 w-16 place-items-center rounded-full border border-line transition-colors hover:bg-fg hover:text-bg"
+        className="group relative grid h-16 w-16 place-items-center rounded-full border border-line transition-colors hover:bg-accent hover:text-on-accent"
       >
         <svg className="absolute inset-0 -rotate-90" viewBox="0 0 64 64" aria-hidden="true">
           <motion.circle cx="32" cy="32" r="31" fill="none" stroke="currentColor" strokeWidth="1" style={{ pathLength: scrollYProgress }} />
@@ -56,6 +57,7 @@ const links = [
   { label: 'LinkedIn', href: profile.links.linkedin, icon: Linkedin, note: 'Connect' },
   { label: 'GitHub', href: profile.links.github, icon: Github, note: profile.links.githubHandle },
   { label: 'Email', href: `mailto:${profile.email}`, icon: Mail, note: 'Write to me' },
+  { label: 'WhatsApp', href: profile.whatsapp, icon: WhatsAppIcon, note: profile.phone },
   { label: 'Résumé', href: profile.resume, icon: FileText, note: 'View' },
 ];
 
@@ -64,9 +66,9 @@ export default function Contact() {
     <section id="contact" className="relative overflow-hidden px-4 pt-24 md:px-8 md:pt-32" aria-labelledby="contact-title">
       <SectionLabel index="05">Contact</SectionLabel>
 
-      <h2 id="contact-title" className="mt-8 text-[clamp(2.6rem,6.4vw,6.8rem)] leading-[0.9] font-medium tracking-[-0.055em] md:mt-10">
+      <h2 id="contact-title" className="mt-8 text-[clamp(2.6rem,7vw,7.4rem)] leading-[0.9] font-extrabold tracking-[-0.04em] uppercase md:mt-10">
         <SplitText text="Have an idea?" className="block" />
-        <SplitText text="Let's make it happen." delay={0.15} className="block font-serif font-normal tracking-[-0.035em] italic" />
+        <SplitText text="Let's build it." delay={0.15} className="block text-accent" />
       </h2>
 
       <div className="mt-12 grid gap-12 md:mt-16 md:grid-cols-12 md:gap-6">
@@ -81,7 +83,7 @@ export default function Contact() {
                 className="group relative inline-block max-w-full text-[clamp(1.35rem,2.8vw,2.5rem)] font-medium tracking-[-0.035em] break-all"
               >
                 {profile.email}
-                <span className="absolute -bottom-1 left-0 h-[2px] w-full origin-right scale-x-0 bg-fg transition-transform duration-700 ease-[cubic-bezier(.16,1,.3,1)] group-hover:origin-left group-hover:scale-x-100" />
+                <span className="absolute -bottom-1 left-0 h-[2px] w-full origin-right scale-x-0 bg-accent transition-transform duration-700 ease-[cubic-bezier(.16,1,.3,1)] group-hover:origin-left group-hover:scale-x-100" />
               </a>
             </Magnetic>
             <div className="mt-6 flex flex-wrap items-center gap-3">
@@ -89,7 +91,7 @@ export default function Contact() {
               <Magnetic>
                 <a
                   href={`mailto:${profile.email}?subject=${encodeURIComponent(`Hello ${profile.first} — let's work together`)}`}
-                  className="group inline-flex items-center gap-2 rounded-full bg-fg px-5 py-2 text-sm font-medium text-bg"
+                  className="group inline-flex items-center gap-2 rounded-full bg-accent px-5 py-2 text-sm font-semibold text-on-accent"
                 >
                   Start a conversation
                   <ArrowUpRight size={14} className="transition-transform duration-500 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
@@ -129,7 +131,7 @@ export default function Contact() {
             <p>
               © {new Date().getFullYear()} {profile.name}.
             </p>
-            <p className="font-mono text-[11px] tracking-[0.12em] text-faint uppercase">React · TypeScript · Tailwind · GSAP · Framer Motion</p>
+            <p className="font-mono text-[11px] tracking-[0.12em] text-faint uppercase">React · TypeScript · Three.js · GSAP · Tailwind</p>
           </div>
           {/* right padding keeps it clear of the chat button in the corner */}
           <div className="flex items-center gap-5 pr-20 md:pr-24">
